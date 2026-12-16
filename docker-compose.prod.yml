@@ -14,7 +14,7 @@
 version: '3.3'
 
 services:
-  proxy:
+    proxy:
     image: envoyproxy/envoy:v1.30-latest
     depends_on:
       - server
@@ -26,8 +26,10 @@ services:
       - ./docker/envoy/envoy.yaml:/etc/envoy/envoy.yaml
     restart: on-failure
     networks:
-      - bigcapital_network
-      - coolify
+      bigcapital_network:
+      coolify:
+        aliases:
+          - bigcapital-proxy
 
   webapp:
     container_name: bigcapital-webapp
