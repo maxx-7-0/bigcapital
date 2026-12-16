@@ -198,3 +198,6 @@ volumes:
 networks:
   bigcapital_network:
     driver: bridge
+  coolify:
+    external: true
+
