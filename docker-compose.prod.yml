@@ -79,15 +79,15 @@ services:
       - THROTTLE_AUTH_TTL=${THROTTLE_AUTH_TTL:-60000}
       - THROTTLE_AUTH_LIMIT=${THROTTLE_AUTH_LIMIT:-30}
 
-  database_migration:
+    database_migration:
     container_name: bigcapital-database-migration
     build:
       context: ./
       dockerfile: docker/migration/Dockerfile
+    restart: "no"
     env_file:
       - .env
     environment:
-      # Migrations run inside the compose network, not on the host.
       - DB_HOST=mysql
     depends_on:
       - mysql
