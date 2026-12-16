@@ -10,10 +10,11 @@
 # - Infra-only values (DB_ROOT_PASSWORD, PUBLIC_PROXY_*, GARAGE_*, etc.) are
 #   read by their own services through `${...}` interpolation.
 
+
 version: '3.3'
 
 services:
-    proxy:
+  proxy:
     image: envoyproxy/envoy:v1.30-latest
     depends_on:
       - server
@@ -27,7 +28,6 @@ services:
     networks:
       - bigcapital_network
       - coolify
-      
 
   webapp:
     container_name: bigcapital-webapp
